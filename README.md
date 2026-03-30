@@ -1,45 +1,55 @@
 # household-hub
 
-A modular web application to help shared households manage:
-- Bills & shared expenses
-- Vendor comparisons (e.g., electricity providers)
-- Meal planning (“what’s for dinner”)
+A monorepo of tools for managing household life — built for a real home, not a demo.
 
-Built for simplicity, extensibility, and collaborative living.
+## Apps
 
-## Table of Contents
+| App | Status | Description |
+|---|---|---|
+| `apps/bills` | In progress | Personal bill tracking with shared expense splitting |
+| `apps/meals` | Planned | Meal planning with household member food adversities |
+| `apps/providers` | Planned | Compare utility providers and track active plans |
+| `apps/tasks` | Planned | Personal task inbox — dump anything, get a plan |
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Getting Started](#getting-started)
-- [Folder Structure](#folder-structure)
-- [Testing](#testing)
-- [Roadmap](#roadmap)
-- [License](#license)
+## Monorepo structure
 
-## Features
+```
+household-hub/
+├── apps/
+│   ├── bills/              # Bill tracking and expense splitting
+│   ├── meals/              # Meal planning and food adversity tracking
+│   ├── providers/          # Utility provider comparisons
+│   └── tasks/              # Task inbox and planner
+├── infrastructure/
+│   ├── docker-compose.yml  # Runs all services locally
+│   └── nginx/              # Reverse proxy config
+├── shared/                 # Cross-app utilities (kept minimal)
+└── docs/
+    └── PLAN.md
+```
 
-Stay tuned
+## Getting started
 
-## Tech Stack
+Each app is self-contained. See the README inside each app folder for setup instructions.
 
-Stay tuned
+To run everything locally:
 
-## Getting Started
+```bash
+cd infrastructure
+docker compose up -d
+```
 
-Stay tuned
+## Tech stack
 
-## Folder Structure
+Apps are built independently and may use different stacks. Current choices:
 
-Stay tuned
-
-## Testing
-
-Stay tuned
+- **bills-api** — Java 21, Spring Boot, GraphQL, PostgreSQL
+- **bills-analytics** — Python, FastAPI
+- **bills-web** — React, TypeScript, Apollo Client
 
 ## Roadmap
 
-See [`PLAN.md`](./docs/PLAN.md) for detailed module planning.
+See [`docs/PLAN.md`](./docs/PLAN.md) for detailed planning.
 
 ## License
 
